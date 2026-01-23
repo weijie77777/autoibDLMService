@@ -6,7 +6,6 @@
         <option value="$PROJECT_DIR$/pom.xml" />
         <option value="$PROJECT_DIR$/autoibDLMService-common/pom.xml" />
         <option value="$PROJECT_DIR$/autoibDLMService-pojo/pom.xml" />
-        <option value="$PROJECT_DIR$/autoibDLMService-server/pom.xml" />
       </list>
     </option>
   </component>

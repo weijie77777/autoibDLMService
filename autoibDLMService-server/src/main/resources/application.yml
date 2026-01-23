@@ -2,13 +2,20 @@ server:
   port: 8080
 spring:
   application:
-    name: new project
+    name: autoibDLMService
+  profiles:
+    active: dev
   datasource:
-      url: jdbc:mysql://localhost:3306/reggie?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
-      username: root
-      password: qwe147258
-      driver-class-name: com.mysql.cj.jdbc.Driver
-      #设置spring的上传大小的限制
+      driver-class-name: ${autoibDLM.datasource.driver-class-name}
+      url: jdbc:mysql://${autoibDLM.datasource.host}:${autoibDLM.datasource.port}/${autoibDLM.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+      username: ${autoibDLM.datasource.username}
+      password: ${autoibDLM.datasource.password}
+  redis:
+    host: ${autoibDLM.redis.host}
+    port: ${autoibDLM.redis.port}
+    password: ${autoibDLM.redis.password}
+    database: ${autoibDLM.redis.database} # 默认使用的是0号数据库
+  #设置spring的上传大小的限制
   servlet:
     multipart:
       max-file-size: 500MB
@@ -23,10 +30,28 @@ mybatis-plus:
   global-config:
     db-config:
       id-type: ASSIGN_ID
+
+logging:
+  level:
+    com:
+      sky:
+        mapper: debug
+        service: info
+        controller: info
+    org.apache.ibatis: debug
+    org.springframework.jdbc.support.JdbcTransactionManager: debug
+jwt:
+    # 设置jwt签名加密时使用的秘钥
+    user-secret-key: itheima
+    # 设置jwt过期时间
+    user-ttl: 7200000
+    # 设置前端传递过来的令牌名称
+    user-token-name: authentication
 aliyun:
   oss:
-    endpoint: oss-cn-chengdu.aliyuncs.com
-    bucketName: weijie11
+    endpoint: ${autoibDLM.alioss.endpoiny}
+    bucketName: ${autoibDLM.alioss.bucketName}
+    region: ${autoibDLM.alioss.region}
 
 
 
