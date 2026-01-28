@@ -30,6 +30,7 @@
         <javax.version>2.2</javax.version>
         <jjwt.version>0.9.1</jjwt.version>
         <hutool.version>5.7.17</hutool.version>
+        <poi.version>3.16</poi.version>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -90,6 +91,17 @@
                 <groupId>cn.hutool</groupId>
                 <artifactId>hutool-all</artifactId>
                 <version>${hutool.version}</version>
+            </dependency>
+            <!-- poi相关依赖 用于导出预测数据 -->
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi</artifactId>
+                <version>${poi.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi-ooxml</artifactId>
+                <version>${poi.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

@@ -11,7 +11,6 @@ import java.io.FileInputStream;
 /**
  文件下载的后端接口
  */
-//@RequestParam("parentPath") String parentPath, @RequestParam("fileName") String fileName
 @CrossOrigin
 @RestController
 @RequestMapping("/download")

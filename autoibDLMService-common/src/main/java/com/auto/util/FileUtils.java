@@ -39,13 +39,8 @@ public class FileUtils {
             fileVo.setFileName(file.getName());
             fileVo.setModifyDate(getModifyDate(file));
             fileVo.setType(getFileType(file));
-//            fileVo.setParentPath(convert(file.getParent()));
-//            fileVo.setModifyDateSort(file.lastModified());
             res.add(fileVo);
         }
-//        res.sort((item1, item2) -> {
-//            return Long.compare(item2.getModifyDateSort(), item1.getModifyDateSort());
-//        });
         return res;
     }
 
