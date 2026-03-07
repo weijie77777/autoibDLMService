@@ -15,5 +15,5 @@ public class AliOssProperties {
     private String endpoint;
     private String bucketName;
     private String region;
-
+    private String fileUrl;
 }

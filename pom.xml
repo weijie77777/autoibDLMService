@@ -31,9 +31,24 @@
         <jjwt.version>0.9.1</jjwt.version>
         <hutool.version>5.7.17</hutool.version>
         <poi.version>3.16</poi.version>
+        <opencsv.version>5.8</opencsv.version>
+        <jgrapht.version>1.5.2</jgrapht.version>
     </properties>
     <dependencyManagement>
         <dependencies>
+            <!-- CSV处理 -->
+            <dependency>
+                <groupId>com.opencsv</groupId>
+                <artifactId>opencsv</artifactId>
+                <version>${opencsv.version}</version>
+            </dependency>
+
+            <!-- 图计算 (核心) -->
+            <dependency>
+                <groupId>org.jgrapht</groupId>
+                <artifactId>jgrapht-core</artifactId>
+                <version>${jgrapht.version}</version>
+            </dependency>
             <!-- MyBatis-Plus 启动器 -->
             <dependency>
                 <groupId>com.baomidou</groupId>

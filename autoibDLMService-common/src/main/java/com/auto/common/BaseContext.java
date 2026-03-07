@@ -1,17 +1,16 @@
 package com.auto.common;
 
 /**
- * 基于ThreadLocal封装工具类，用户保存和获取当前登录用户id
+ * 基于ThreadLocal封装工具类，用户保存和获取当前登录用户id以及后面构建网络数据的TaskId
  */
 public class BaseContext {
-    private static ThreadLocal<Long> threadLocal = new ThreadLocal<>();
-
+    private static final ThreadLocal<Long> USER_ID = new ThreadLocal<>();
     /**
      * 设置值
      * @param id
      */
     public static void setCurrentId(Long id){
-        threadLocal.set(id);
+        USER_ID.set(id);
     }
 
     /**
@@ -19,9 +18,11 @@ public class BaseContext {
      * @return
      */
     public static Long getCurrentId(){
-        return threadLocal.get();
+        return USER_ID.get();
     }
+
+
     public static void remove(){
-        threadLocal.remove();
+        USER_ID.remove();
     }
 }
